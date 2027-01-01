@@ -1,0 +1,7 @@
+/ExamA/
+/code/
+*.pass
+*.zip
+*.user
+*.suo
+.vs/

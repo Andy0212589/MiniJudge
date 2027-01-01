@@ -9,20 +9,21 @@ using System.Windows.Forms;
 class Judge : Form {
     public const string Home = @"D:\Program Files (x86)\Dev-Cpp";
     static readonly string Bin = Home + @"\MinGW64\bin";
-    static readonly string Folder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"ExamA");
+    static string PaperFolder(int n){return Path.Combine(AppDomain.CurrentDomain.BaseDirectory,n==0?"ExamA":"ExamB");}
+    string Folder {get{return PaperFolder(paper);}}
     const string Template = "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    // TODO\n    return 0;\n}";
     public class Problem {
         public string Id,Name,Description,Code;
         public int Points;
         public string[] Cases;
-        public bool Reading {get{return Id.StartsWith("READ");}}
-        public bool Fill {get{return Id.StartsWith("FILL");}}
+        public bool Reading {get{return Id.StartsWith("READ") || Id.StartsWith("B_READ");}}
+        public bool Fill {get{return Id.StartsWith("FILL") || Id.StartsWith("B_FILL");}}
         public bool Inline {get{return Reading||Fill;}}
         public Problem(string id,string name,int points,string desc,string code,params string[] cases) {
             Id=id; Name=name; Points=points; Description=desc; Code=code==""?Template:code; Cases=cases;
         }
     }
-    public static readonly Problem[] Problems = {
+    public static readonly Problem[] PaperA = {
         new Problem("READ1","局部与静态变量",10,"写出程序的两行输出，保留逗号。","#include <stdio.h>\nvoid show(int n) {\n    static int s = 1;\n    int t = 1;\n    s += n;\n    t += n;\n    printf(\"%d,%d\\n\", s, t);\n}\nint main(void) {\n    show(3);\n    show(2);\n    return 0;\n}","4,4\n6,3","s 只初始化一次，第二次调用从 4 开始累加。t 每次都从 1 开始。"),
         new Problem("READ2","指针与传值",10,"写出函数内部和 main 中的两行输出，保留逗号。","#include <stdio.h>\nvoid adjust(int x, int *p) {\n    x += 2;\n    *p -= x;\n    printf(\"%d,%d\\n\", x, *p);\n}\nint main(void) {\n    int a = 3, b = 12;\n    adjust(a, &b);\n    printf(\"%d,%d\\n\", a, b);\n    return 0;\n}","5,7\n3,7","x 是 a 的副本，修改 x 不影响 a。指针 p 指向 b，因此 b 变为 12 − 5。"),
         new Problem("FILL1","倒数求和",10,"输入整数 n（1～1000），求 1 + 1/2 + … + 1/n，保留 4 位小数。补全循环条件和累加项。","#include <stdio.h>\nint main(void) {\n    int n, i = 1;\n    double sum = 0;\n    scanf(\"%d\", &n);\n    while (__1__) {\n        sum += __2__;\n        i++;\n    }\n    printf(\"%.4f\\n\", sum);\n    return 0;\n}","4","2.0833","1","1.0000","2","1.5000","3","1.8333","10","2.9290","1000","7.4855"),
@@ -32,6 +33,40 @@ class Judge : Form {
         new Problem("PROG3","提取奇数字符",15,"第一行是整数 n（1～20），接下来每行有一个长度不超过 80 的无空格字符串。编写函数，按原顺序将其中的奇数数字拼成整数。每行输出一个结果，没有奇数数字时输出 0。每串至多含 9 个奇数数字。","","3\na3b25\nX004\n1t9","35\n0\n19","1\nabc","0","2\n97531\n2223","97531\n3","1\n999999999","999999999","3\n0\n1\nA1a1","0\n1\n11"),
         new Problem("PROG4","课程最高分",15,"第一行输入学生人数 n（1～100）。随后 n 行各有课程号（1～4）和成绩（0～100），均为整数。按课程号从小到大输出 4 行，每行依次为课程号、选课人数、最高分。无人选课时最高分记为 -1。","","4\n2 80\n1 90\n2 95\n4 0","1 1 90\n2 2 95\n3 0 -1\n4 1 0","1\n3 0","1 0 -1\n2 0 -1\n3 1 0\n4 0 -1","3\n1 100\n1 100\n1 20","1 3 100\n2 0 -1\n3 0 -1\n4 0 -1","4\n4 1\n3 2\n2 3\n1 4","1 1 4\n2 1 3\n3 1 2\n4 1 1","100\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55\n4 55","1 0 -1\n2 0 -1\n3 0 -1\n4 100 55"),
     };
+    public static readonly Problem[] PaperB = {
+        new Problem("B_READ1","作用域与累加",10,"写出程序的两行输出，保留逗号。注意同名变量的作用域。","#include <stdio.h>\nint x = 2;\nint f(int n) {\n    static int s = 1;\n    s += n;\n    x += 2;\n    return s + x;\n}\nint main(void) {\n    int x = 3, a = f(x);\n    printf(\"%d,%d\\n\", a, x);\n    printf(\"%d,%d\\n\", f(a), x);\n    return 0;\n}","8,3\n18,3","两次调用后 s 分别为 4、12，全局 x 分别为 4、6。main 中的局部 x 一直为 3。"),
+        new Problem("B_READ2","指针与数组",10,"写出两行输出，保留逗号。注意两次调用传入的起始地址不同。","#include <stdio.h>\nvoid shift(int *p) {\n    int t = p[0];\n    p[0] += p[1];\n    p[1] = t - p[1];\n}\nint main(void) {\n    int a[] = {4, 1, 2};\n    shift(a + 1);\n    printf(\"%d,%d\\n\", a[1], a[2]);\n    shift(a);\n    printf(\"%d,%d\\n\", a[0], a[1]);\n    return 0;\n}","3,-1\n7,1","第一次修改 a[1] 和 a[2]，数组变为 {4, 3, -1}。第二次修改前两项，数组变为 {7, 1, -1}。"),
+        new Problem("B_FILL1","交错级数",10,"输入整数 n（1～1000）。计算 1 − 1/3 + 1/5 − 1/7 + … 的前 n 项和，保留 4 位小数。补全每项的表达式和符号更新式。","#include <stdio.h>\nint main(void) {\n    int n, sign = 1;\n    double sum = 0;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) {\n        sum += __1__;\n        sign = __2__;\n    }\n    printf(\"%.4f\\n\", sum);\n    return 0;\n}","4","0.7238","1","1.0000","2","0.6667","5","0.8349","99","0.7879","1000","0.7851"),
+        new Problem("B_FILL2","有序去重",10,"先输入 n（1～100），再输入 n 个非递减整数，绝对值不超过 1000。补全判断条件和写入下标，原地去重后按原顺序输出。","#include <stdio.h>\nint main(void) {\n    int a[100], n, k = 1;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++)\n        scanf(\"%d\", &a[i]);\n    for (int i = 1; i < n; i++)\n        if (__1__) {\n            a[__2__] = a[i];\n            k++;\n        }\n    for (int i = 0; i < k; i++)\n        printf(\"%d \", a[i]);\n    return 0;\n}","5 1 1 2 2 4","1 2 4","1 -7","-7","4 0 0 0 0","0","6 -3 -3 -1 0 0 2","-3 -1 0 2","5 -4 -2 0 2 4","-4 -2 0 2 4","100 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 3","1 2 3"),
+        new Problem("B_PROG1","数字旋转",15,"输入正整数 n（1～10⁹）和整数 k（0～100）。将 n 的十进制数字循环右移 k 位，最右一位移到最左。输出时保留原位数，包括移到开头的 0。","","12340 2","40123","7 99","7","1200 1","0120","12345 0","12345","1000000000 9","0000000001","9876 100","9876","147 8","471"),
+        new Problem("B_PROG2","最长递增段",15,"第一行输入 n（1～100），第二行输入 n 个整数，绝对值不超过 10⁴。找出最长的连续严格递增段，输出起始位置和长度。位置从 1 开始，并列时选最早的一段。","","8\n2 3 1 4 6 0 1 2","3 3","1\n-5","1 1","5\n9 8 7 6 5","1 1","6\n1 1 2 3 3 4","2 3","6\n1 0 -3 -2 0 4","3 4","100\n-50 -49 -48 -47 -46 -45 -44 -43 -42 -41 -40 -39 -38 -37 -36 -35 -34 -33 -32 -31 -30 -29 -28 -27 -26 -25 -24 -23 -22 -21 -20 -19 -18 -17 -16 -15 -14 -13 -12 -11 -10 -9 -8 -7 -6 -5 -4 -3 -2 -1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49","1 100","5\n3 3 3 3 3","1 1"),
+        new Problem("B_PROG3","数字串求和",15,"第一行输入 n（1～20），随后每行一个长度不超过 80 的无空格字符串。连续数字组成一个非负整数，其他字符均为分隔符。每行输出这些整数之和，无数字输出 0。每段数字最多 6 位。","","3\nA12b003c5\nabc\n8-10","20\n0\n18","1\n123456","123456","2\n0A01B2\n00x007","3\n7","1\nab1-99__3a","103","1\n999999x999999x999999x999999x999999x999999x999999x999999x999999x999999x999999x123","11000112","2\n1x2x3\nabc90","6\n90"),
+        new Problem("B_PROG4","成绩排名",15,"第一行输入人数 n（1～100），随后每行输入唯一学号（1～9999）和两门整数成绩（各 0～100）。按总分降序排列，同分按学号升序。同分同名次，名次等于总分更高的人数加 1。每行输出名次、学号、总分。","","4\n12 80 90\n3 90 80\n8 99 99\n5 60 70","1 8 198\n2 3 170\n2 12 170\n4 5 130","1\n99 0 0","1 99 0","3\n9 0 0\n1 0 0\n3 0 0","1 1 0\n1 3 0\n1 9 0","5\n8 100 100\n4 99 100\n1 100 100\n3 0 0\n5 100 99","1 1 200\n1 8 200\n3 4 199\n3 5 199\n5 3 0","3\n11 8 8\n2 3 4\n1 90 0","1 1 90\n2 11 16\n3 2 7","100\n100 0 0\n99 1 0\n98 2 0\n97 3 0\n96 4 0\n95 5 0\n94 6 0\n93 7 0\n92 8 0\n91 9 0\n90 0 0\n89 1 0\n88 2 0\n87 3 0\n86 4 0\n85 5 0\n84 6 0\n83 7 0\n82 8 0\n81 9 0\n80 0 0\n79 1 0\n78 2 0\n77 3 0\n76 4 0\n75 5 0\n74 6 0\n73 7 0\n72 8 0\n71 9 0\n70 0 0\n69 1 0\n68 2 0\n67 3 0\n66 4 0\n65 5 0\n64 6 0\n63 7 0\n62 8 0\n61 9 0\n60 0 0\n59 1 0\n58 2 0\n57 3 0\n56 4 0\n55 5 0\n54 6 0\n53 7 0\n52 8 0\n51 9 0\n50 0 0\n49 1 0\n48 2 0\n47 3 0\n46 4 0\n45 5 0\n44 6 0\n43 7 0\n42 8 0\n41 9 0\n40 0 0\n39 1 0\n38 2 0\n37 3 0\n36 4 0\n35 5 0\n34 6 0\n33 7 0\n32 8 0\n31 9 0\n30 0 0\n29 1 0\n28 2 0\n27 3 0\n26 4 0\n25 5 0\n24 6 0\n23 7 0\n22 8 0\n21 9 0\n20 0 0\n19 1 0\n18 2 0\n17 3 0\n16 4 0\n15 5 0\n14 6 0\n13 7 0\n12 8 0\n11 9 0\n10 0 0\n9 1 0\n8 2 0\n7 3 0\n6 4 0\n5 5 0\n4 6 0\n3 7 0\n2 8 0\n1 9 0","1 1 9\n1 11 9\n1 21 9\n1 31 9\n1 41 9\n1 51 9\n1 61 9\n1 71 9\n1 81 9\n1 91 9\n11 2 8\n11 12 8\n11 22 8\n11 32 8\n11 42 8\n11 52 8\n11 62 8\n11 72 8\n11 82 8\n11 92 8\n21 3 7\n21 13 7\n21 23 7\n21 33 7\n21 43 7\n21 53 7\n21 63 7\n21 73 7\n21 83 7\n21 93 7\n31 4 6\n31 14 6\n31 24 6\n31 34 6\n31 44 6\n31 54 6\n31 64 6\n31 74 6\n31 84 6\n31 94 6\n41 5 5\n41 15 5\n41 25 5\n41 35 5\n41 45 5\n41 55 5\n41 65 5\n41 75 5\n41 85 5\n41 95 5\n51 6 4\n51 16 4\n51 26 4\n51 36 4\n51 46 4\n51 56 4\n51 66 4\n51 76 4\n51 86 4\n51 96 4\n61 7 3\n61 17 3\n61 27 3\n61 37 3\n61 47 3\n61 57 3\n61 67 3\n61 77 3\n61 87 3\n61 97 3\n71 8 2\n71 18 2\n71 28 2\n71 38 2\n71 48 2\n71 58 2\n71 68 2\n71 78 2\n71 88 2\n71 98 2\n81 9 1\n81 19 1\n81 29 1\n81 39 1\n81 49 1\n81 59 1\n81 69 1\n81 79 1\n81 89 1\n81 99 1\n91 10 0\n91 20 0\n91 30 0\n91 40 0\n91 50 0\n91 60 0\n91 70 0\n91 80 0\n91 90 0\n91 100 0"),
+    };
+    Problem[] Problems {get{return paper==0?PaperA:PaperB;}}
+    int paper;
+    readonly int[] resume=new int[2];
+    Key[] paperKeys=new Key[2];
+    void SwitchPaper(int index){
+        if(index==paper||busy)return;
+        try{Directory.CreateDirectory(PaperFolder(index));}
+        catch(Exception ex){Display(ex.Message);return;}
+        resume[paper]=current;
+        paper=index;
+        Text="C语言本地评测系统   ·   期末模拟卷 "+(paper==0?"A":"B");
+        for(int i=0;i<tabs.Length;i++)tabs[i].AccessibleName=Problems[i].Name;
+        ShowQuestion(resume[paper]);
+    }
+    Key PaperButton(int index){
+        string label=index==0?"A 卷":"B 卷";
+        var key=AddKey(label,Paper,delegate{SwitchPaper(index);},delegate(Graphics g,bool hover){
+            bool selected=index==paper;
+            Box(g,selected?Brand:hover?Tint:Bg,0,0,78,36,9);
+            Txt(g,label,0,0,78,36,15,selected?Paper:Ink,true,1);
+        });
+        key.SetBounds(271+index*84,19,78,36);
+        return key;
+    }
     public static string Grade(Problem q,string answer) {
         if(q.Reading) {
             if(answer.Trim()=="") return "请先填写程序输出。";
@@ -170,8 +205,8 @@ class Judge : Form {
         var k=new Key{AccessibleName=name,BackColor=bg,Draw=paint};
         k.Click+=handler; Controls.Add(k);return k;
     }
-    Key[] tabs=new Key[Problems.Length];
-    bool[] done=new bool[Problems.Length];
+    Key[] tabs=new Key[PaperA.Length];
+    bool[] done=new bool[PaperA.Length];
     Key open,submit,copy,prev,next;
     TextBox answer;
     TextBox[] blanks=new TextBox[2];
@@ -279,6 +314,7 @@ class Judge : Form {
         for(int i=0;i<tabs.Length;i++){
             int k=i;tabs[i]=AddKey(Problems[i].Name,Paper,delegate{Navigate(k);},(g,h)=>Nav(g,h,k));
         }
+        paperKeys[0]=PaperButton(0);paperKeys[1]=PaperButton(1);
         minimize=CaptionKey(0,"最小化");zoom=CaptionKey(1,"最大化");exit=CaptionKey(2,"关闭");
         prev=Arrow(-1);next=Arrow(1);
         copy=AddKey("复制代码或样例输入",Dark,delegate{
@@ -372,7 +408,7 @@ class Judge : Form {
         Txt(g,"</>",24,15,42,42,18,Paper,true,1,"Cascadia Mono");
         Txt(g,"C语言本地评测系统",78,0,169,74,18,Ink,true);
         Box(g,Edge,248,25,1,24);
-        Txt(g,"期末模拟卷 A",272,0,180,74,17,Sub);
+
         Box(g,Edge,w-171,20,1,34);
         w-=171;
         int px=w-430;
@@ -568,6 +604,7 @@ class Judge : Form {
         if(!Q.Inline && !File.Exists(PathOf(Q))){OpenFile();return;}
         busy=true;foreach(var b in blanks)b.Enabled=false;
         foreach(var b in tabs)b.Enabled=false;
+        foreach(var b in paperKeys)b.Enabled=false;
         prev.Enabled=next.Enabled=submit.Enabled=open.Enabled=answer.Enabled=false;
         Display("");
         try{
@@ -582,6 +619,7 @@ class Judge : Form {
         finally{
             busy=false;foreach(var b in blanks)b.Enabled=true;
             foreach(var b in tabs)b.Enabled=true;
+            foreach(var b in paperKeys)b.Enabled=true;
             prev.Enabled=current>0;next.Enabled=current<tabs.Length-1;
             submit.Enabled=open.Enabled=answer.Enabled=true;
             Invalidate(true);
@@ -592,4 +630,3 @@ class Judge : Form {
         Application.Run(new Judge());
     }
 }
-

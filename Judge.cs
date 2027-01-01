@@ -16,7 +16,8 @@ class Judge : Form {
         public int Points;
         public string[] Cases;
         public bool Reading {get{return Id.StartsWith("READ");}}
-        public bool Debugging {get{return Id.StartsWith("ERROR");}}
+        public bool Fill {get{return Id.StartsWith("FILL");}}
+        public bool Inline {get{return Reading||Fill;}}
         public Problem(string id,string name,int points,string desc,string code,params string[] cases) {
             Id=id; Name=name; Points=points; Description=desc; Code=code==""?Template:code; Cases=cases;
         }
@@ -24,8 +25,8 @@ class Judge : Form {
     public static readonly Problem[] Problems = {
         new Problem("READ1","局部与静态变量",10,"写出程序的两行输出，保留逗号。","#include <stdio.h>\nvoid show(int n) {\n    static int s = 1;\n    int t = 1;\n    s += n;\n    t += n;\n    printf(\"%d,%d\\n\", s, t);\n}\nint main(void) {\n    show(3);\n    show(2);\n    return 0;\n}","4,4\n6,3","s 只初始化一次，第二次调用从 4 开始累加。t 每次都从 1 开始。"),
         new Problem("READ2","指针与传值",10,"写出函数内部和 main 中的两行输出，保留逗号。","#include <stdio.h>\nvoid adjust(int x, int *p) {\n    x += 2;\n    *p -= x;\n    printf(\"%d,%d\\n\", x, *p);\n}\nint main(void) {\n    int a = 3, b = 12;\n    adjust(a, &b);\n    printf(\"%d,%d\\n\", a, b);\n    return 0;\n}","5,7\n3,7","x 是 a 的副本，修改 x 不影响 a。指针 p 指向 b，因此 b 变为 12 − 5。"),
-        new Problem("ERROR1","累加的边界",10,"输入整数 m（1～10000）。求满足 1² + 2² + … + n² ≤ m 的最大非负整数 n，输出 n 和平方和。只改两处标记行。","#include <stdio.h>\nint main(void) {\n    int m, n = 0, sum = 0;\n    scanf(\"%d\", &m);\n    while (sum + (n+1)*(n+1) < m) {  /* 1 */\n        n++;\n        sum += n;                     /* 2 */\n    }\n    printf(\"%d %d\\n\", n, sum);\n    return 0;\n}","15","3 14","1","1 1","5","2 5","4","1 1","14","3 14","10000","30 9455"),
-        new Problem("ERROR2","数位之和",10,"读入一个 0～10⁹ 的整数，用函数计算所有十进制数位之和并输出。只改两处标记行。","#include <stdio.h>\nint digitSum(int x) {\n    int s = 0;\n    while (x > 0) {\n        s = x % 10;       /* 1 */\n        x /= 10;\n    }\n    return x;             /* 2 */\n}\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%d\\n\", digitSum(n));\n    return 0;\n}","2035","10","0","0","9","9","1000000000","1","999999999","81","120304","10"),
+        new Problem("FILL1","倒数求和",10,"输入整数 n（1～1000），求 1 + 1/2 + … + 1/n，保留 4 位小数。补全循环条件和累加项。","#include <stdio.h>\nint main(void) {\n    int n, i = 1;\n    double sum = 0;\n    scanf(\"%d\", &n);\n    while (__1__) {\n        sum += __2__;\n        i++;\n    }\n    printf(\"%.4f\\n\", sum);\n    return 0;\n}","4","2.0833","1","1.0000","2","1.5000","3","1.8333","10","2.9290","1000","7.4855"),
+        new Problem("FILL2","寻找最大值",10,"先输入 n（1～100），再输入 n 个整数，均在 −10000～10000 之间。补全初值和判断条件，输出最大值。","#include <stdio.h>\nint main(void) {\n    int n, a[100], i, best;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++)\n        scanf(\"%d\", &a[i]);\n    best = __1__;\n    for (i = 1; i < n; i++)\n        if (__2__) best = a[i];\n    printf(\"%d\\n\", best);\n    return 0;\n}","4 3 8 1 6","8","1 -9","-9","3 -2 -6 -8","-2","4 -7 -3 -3 -9","-3","2 -10000 10000","10000","100 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 -9 0","0"),
         new Problem("PROG1","倒序字母",15,"输入整数 n（1～26），从 Z 向前输出 n 个大写英文字母，相邻字母之间用空格分隔。","","4","Z Y X W","1","Z","2","Z Y","13","Z Y X W V U T S R Q P O N","26","Z Y X W V U T S R Q P O N M L K J I H G F E D C B A"),
         new Problem("PROG2","递推数列",15,"输入 n（1～30）。给定 a[1] = 2，a[2] = 3，之后 a[i] = a[i-1] + 2 × a[i-2]。用数组保存并按顺序输出前 n 项，空格分隔。","","6","2 3 7 13 27 53","1","2","2","2 3","3","2 3 7","12","2 3 7 13 27 53 107 213 427 853 1707 3413","30","2 3 7 13 27 53 107 213 427 853 1707 3413 6827 13653 27307 54613 109227 218453 436907 873813 1747627 3495253 6990507 13981013 27962027 55924053 111848107 223696213 447392427 894784853"),
         new Problem("PROG3","提取奇数字符",15,"第一行是整数 n（1～20），接下来每行有一个长度不超过 80 的无空格字符串。编写函数，按原顺序将其中的奇数数字拼成整数。每行输出一个结果，没有奇数数字时输出 0。每串至多含 9 个奇数数字。","","3\na3b25\nX004\n1t9","35\n0\n19","1\nabc","0","2\n97531\n2223","97531\n3","1\n999999999","999999999","3\n0\n1\nA1a1","0\n1\n11"),
@@ -38,16 +39,17 @@ class Judge : Form {
                 return "AC  回答正确\r\n"+q.Cases[1];
             return "WA  输出不符，请检查每次调用的结果。";
         }
-        if(q.Debugging) {
-            var lines=answer.Replace("\r","").TrimEnd().Split('\n');
-            var original=q.Code.Split('\n');
-            if(lines.Length!=original.Length) return "请保留原行数，只改标记行。";
-            for(int i=0;i<lines.Length;i++)
-                if(!original[i].Contains("/*") && lines[i].Trim()!=original[i].Trim())
-                    return "第 "+(i+1)+" 行未标记，请还原该行。";
+        if(q.Fill){
+            var parts=Parts(answer);
+            for(int i=0;i<2;i++){
+                if(string.IsNullOrWhiteSpace(parts[i]))return "请填写第 "+(i+1)+" 空";
+                if(parts[i].IndexOfAny(new[]{';','{','}','#'})>=0)return "第 "+(i+1)+" 空只填表达式";
+            }
+            answer=System.Text.RegularExpressions.Regex.Replace(q.Code,@"__([12])__",m=>parts[int.Parse(m.Groups[1].Value)-1].Trim());
         }
         return Check(q,answer);
     }
+    static string[] Parts(string s){return (s.Replace("\r","")+"\n").Split('\n');}
     static string Read(StreamReader reader,Process process) {
         char[] buf=new char[32769];
         int n=reader.ReadBlock(buf,0,buf.Length);
@@ -172,6 +174,8 @@ class Judge : Form {
     bool[] done=new bool[Problems.Length];
     Key open,submit,copy,prev,next;
     TextBox answer;
+    TextBox[] blanks=new TextBox[2];
+    string FillText(){return blanks[0].Text+"\n"+blanks[1].Text;}
     TextBox details;
     int current,score,count,side,left,wide,right,rw,top,bottom,split,codeY,row;
     int[] sections=new int[3];
@@ -179,7 +183,7 @@ class Judge : Form {
     string fileStatus="",result="",lastSource="";
     System.Windows.Forms.Timer revert=new System.Windows.Forms.Timer{Interval=1400};
     Problem Q {get{return Problems[current];}}
-    string PathOf(Problem q) {return Path.Combine(Folder,q.Id+(q.Reading?".txt":".c"));}
+    string PathOf(Problem q) {return Path.Combine(Folder,q.Id+(q.Inline?".txt":".c"));}
     string Saved(Problem q) {return File.Exists(PathOf(q))?File.ReadAllText(PathOf(q)):"";}
     string Mark(Problem q) {return Path.Combine(Folder,q.Id+".pass");}
     void Scores(){
@@ -187,7 +191,8 @@ class Judge : Form {
         score=count=0;
         for(int i=0;i<tabs.Length;i++){
             var q=Problems[i];
-            done[i]=File.Exists(Mark(q)) && File.ReadAllText(Mark(q))==Saved(q);
+            bool graded=File.Exists(Mark(q)) && File.ReadAllText(Mark(q))==Saved(q);
+            done[i]=graded;
             if(done[i]){score+=q.Points;count++;}
             tabs[i].Invalidate();
         }
@@ -277,14 +282,14 @@ class Judge : Form {
         minimize=CaptionKey(0,"最小化");zoom=CaptionKey(1,"最大化");exit=CaptionKey(2,"关闭");
         prev=Arrow(-1);next=Arrow(1);
         copy=AddKey("复制代码或样例输入",Dark,delegate{
-            try{Clipboard.SetText((Q.Reading||Q.Debugging?Q.Code:Q.Cases[0]).Replace("\n","\r\n"));copied=true;revert.Stop();revert.Start();copy.Invalidate();}
+            try{Clipboard.SetText((Q.Inline?Q.Code:Q.Cases[0]).Replace("\n","\r\n"));copied=true;revert.Stop();revert.Start();copy.Invalidate();}
             catch(Exception ex){Display(ex.Message);}
         },delegate(Graphics g,bool h){
             bool light=copy.BackColor==Paper;
             if(h)Box(g,light?Tint:C(0x35405B),0,0,copy.Width,30,6);
             var c=light?Brand:copied?C(0x75E4BF):C(0xBBC6DE);
             Glyph(g,copied?"\uE73E":"\uE8C8",16,15,14,c);
-            Txt(g,copied?"已复制":Q.Reading||Q.Debugging?"复制代码":"复制输入",30,0,62,30,13,c);
+            Txt(g,copied?"已复制":Q.Inline?"复制代码":"复制输入",30,0,62,30,13,c);
         });
         revert.Tick+=delegate{copied=false;copy.Invalidate();revert.Stop();};
         answer=new TextBox{Multiline=true,BorderStyle=BorderStyle.None,BackColor=C(0xFAFBFE),ForeColor=Ink,
@@ -296,6 +301,16 @@ class Judge : Form {
             try{File.WriteAllText(PathOf(Q),answer.Text);RefreshStatus();}
             catch(Exception ex){Display(ex.Message);}
         };
+        for(int i=0;i<2;i++){
+            var b=new TextBox{BorderStyle=BorderStyle.None,BackColor=answer.BackColor,ForeColor=Ink,Font=Face(18,false,"Cascadia Mono"),MaxLength=150};
+            b.GotFocus+=delegate{Invalidate();};b.LostFocus+=delegate{Invalidate();};
+            b.TextChanged+=delegate{
+                if(changing||!Q.Fill)return;
+                try{File.WriteAllText(PathOf(Q),FillText());RefreshStatus();}
+                catch(Exception ex){Display(ex.Message);}
+            };
+            blanks[i]=b;Controls.Add(b);
+        }
         open=AddKey("用 Dev-C++ 打开",Paper,delegate{OpenFile();},delegate(Graphics g,bool h){
             Box(g,h?Tint:Paper,0,0,open.Width,open.Height,9,C(0xC8C7F8));
             Glyph(g,"\uE8A7",open.Width/2-75,open.Height/2,16,Brand);
@@ -333,12 +348,16 @@ class Judge : Form {
             tabs[i].SetBounds(13,y,side-26,row-3);y+=row;
         }
         prev.SetBounds(left+wide-80,top+1,36,36);next.SetBounds(left+wide-36,top+1,36,36);
-        bool sample=!Q.Debugging&&!Q.Reading;
+        bool sample=!Q.Inline;
         int dh=TextRenderer.MeasureText(Q.Description,Face(16),new Size(wide,500),TextFormatFlags.NoPadding|TextFormatFlags.NoPrefix|TextFormatFlags.WordBreak).Height;
         codeY=top+69+dh;
         copy.BackColor=sample?Paper:Dark;
         copy.SetBounds(left+wide-106,codeY+(sample?12:9),94,30);
         answer.SetBounds(right+34,top+85,rw-68,split-top-203);
+        for(int i=0;i<2;i++){
+            int gap=Math.Min(82,(split-top-169)/2);
+            blanks[i].SetBounds(right+96,top+70+i*gap+(gap-31)/2,rw-131,24);
+        }
         open.SetBounds(right+22,split-133,rw-44,46);
         submit.SetBounds(right+22,split-69,rw-44,47);
         details.SetBounds(right+24,split+143,rw-48,Math.Max(38,bottom-split-164));FitDetails();
@@ -364,8 +383,8 @@ class Judge : Form {
         Txt(g,"当前得分",w-190,0,70,74,14,Sub);
         Txt(g,score.ToString(),w-126,-2,55,74,29,Brand,true,2,"Segoe UI");
         Txt(g,"/ 100",w-64,4,60,74,15,Sub,false,0,"Segoe UI");
-        string[] labels={"程序阅读","程序改错","程序设计"};
-        string[] icons={"\uE8F1","\uEBE8","\uE943"};
+        string[] labels={"程序阅读","程序填空","程序设计"};
+        string[] icons={"\uE8F1","\uE70F","\uE943"};
         for(int i=0;i<3;i++){
             int y=sections[i];
             Glyph(g,icons[i],32,y+15,16,Sub);
@@ -380,11 +399,10 @@ class Judge : Form {
         @"(/\*.*?\*/|//.*|""[^""]*""|<stdio.h>|#include|\b\w+\b|\s+|.)");
     void Code(Graphics g){
         int x=left,y=codeY,w=wide,h=bottom-y;
-        bool debug=Q.Debugging;
-        int foot=debug?52:0;
+        int foot=Q.Fill?52:0;
         Box(g,Dark,x,y,w,h,14);
         Glyph(g,"\uE943",x+28,y+24,17,C(0xA5B4FF));
-        Txt(g,debug?Q.Id+".c   ·   原始代码":Q.Id+".c",x+46,y,w-160,48,14,C(0xE0E5F6),true);
+        Txt(g,Q.Id+".c",x+46,y,w-160,48,14,C(0xE0E5F6),true);
         Box(g,C(0x303951),x,y+48,w,1);
         string[] lines=Q.Code.Split('\n');
         int line=Math.Min(31,(h-61-foot)/lines.Length);
@@ -396,7 +414,7 @@ class Judge : Form {
         }
         int yy=y+Math.Min(73,49+(h-49-foot-line*lines.Length)/2);
         for(int i=0;i<lines.Length;i++,yy+=line){
-            bool mark=lines[i].Contains("/*");
+            bool mark=Q.Fill&&lines[i].Contains("__");
             if(mark){Box(g,C(0x3C3540),x,yy,w,line);Box(g,C(0xFFBE68),x,yy,3,line);}
             Txt(g,(i+1).ToString(),x+9,yy,30,line,Math.Min(14,size),mark?C(0xFFCA7D):C(0x7E8CA9),false,2,"Cascadia Mono");
             int xx=x+62;
@@ -410,12 +428,12 @@ class Judge : Form {
                 xx+=cell*s.Length;
             }
         }
-        if(debug){
+        if(Q.Fill){
             Box(g,C(0x303951),x,bottom-foot,w,1);
             for(int i=0;i<2;i++){
-                int pos=x+23+i*w/2;
-                Txt(g,i==0?"样例输入":"样例输出",pos,bottom-foot,74,foot,14,C(0xA9B5CF));
-                Txt(g,Q.Cases[i],pos+80,bottom-foot,w/2-110,foot,16,Paper,false,0,"Cascadia Mono");
+                int pos=x+19+i*w/2;
+                Txt(g,i==0?"样例输入":"样例输出",pos,bottom-foot,68,foot,14,C(0xA9B5CF));
+                Txt(g,Q.Cases[i],pos+73,bottom-foot,w/2-98,foot,16,Paper,false,0,"Cascadia Mono");
             }
         }
     }
@@ -445,7 +463,7 @@ class Judge : Form {
         Font f=Face(16);
         int dh=TextRenderer.MeasureText(g,Q.Description,f,new Size(wide,500),flags).Height;
         TextRenderer.DrawText(g,Q.Description,f,new Rectangle(x,y+51,wide,dh+3),C(0x46526B),flags);
-        if(Q.Reading||Q.Debugging)Code(g);else Samples(g);
+        if(Q.Inline)Code(g);else Samples(g);
     }
     void PanelTitle(Graphics g,string icon,string name,int y){
         Glyph(g,icon,right+31,y+34,19,Brand);
@@ -454,8 +472,17 @@ class Judge : Form {
     void Submission(Graphics g){
         int x=right,y=top,w=rw,h=split-y;
         Card(g,x,y,w,h);
-        PanelTitle(g,Q.Reading?"\uE70F":"\uE943",Q.Reading?"我的答案":"我的代码",y);
-        if(Q.Reading){
+        PanelTitle(g,Q.Inline?"\uE70F":"\uE943",Q.Fill?"补全代码":Q.Reading?"我的答案":"我的代码",y);
+        if(Q.Fill){
+            int gap=Math.Min(82,(h-169)/2);
+            for(int i=0;i<2;i++){
+                int yy=y+70+i*gap;
+                Txt(g,"__"+(i+1)+"__",x+22,yy,71,gap-10,15,Ink,true);
+                Box(g,answer.BackColor,x+83,yy,w-105,gap-10,9,blanks[i].Focused?Brand:Edge);
+            }
+            if(FillText().Trim()!="")Txt(g,"已保存",x+w-100,y+17,77,34,13,Green,false,2);
+            Txt(g,"只填表达式，不加分号。共 "+Q.Cases.Length/2+" 组测试",x+23,split-103,w-46,26,13,Sub);
+        }else if(Q.Reading){
             if(answer.TextLength>0)Txt(g,"已保存",x+w-100,y+17,77,34,13,Green,false,2);
             Box(g,answer.BackColor,x+22,y+72,w-44,h-177,9,answer.Focused?Brand:C(0xD9DFEA));
             Txt(g,"按原顺序填写，每行一个结果",x+23,split-99,w-46,24,13,Sub);
@@ -512,13 +539,19 @@ class Judge : Form {
     }
     void Navigate(int i){
         if(busy||i<0||i>=tabs.Length)return;
-        ShowQuestion(i);if(!Q.Reading)OpenFile();
+        ShowQuestion(i);if(!Q.Inline)OpenFile();
     }
     void ShowQuestion(int i){
         current=i;changing=true;copied=false;
         try{
             prev.Enabled=i>0;next.Enabled=i<tabs.Length-1;
-            answer.Visible=Q.Reading;open.Visible=!Q.Reading;
+            answer.Visible=Q.Reading;open.Visible=!Q.Inline;
+            var values=Parts(Q.Fill?Saved(Q):"");
+            for(int k=0;k<2;k++){
+                blanks[k].Visible=Q.Fill;
+                blanks[k].AccessibleName=Q.Fill?"第 "+(k+1)+" 空":"";
+                blanks[k].Text=values[k];
+            }
             answer.Text=Q.Reading?Saved(Q):"";
             Arrange();RefreshStatus();
         }catch(Exception ex){Display(ex.Message);}
@@ -532,13 +565,13 @@ class Judge : Form {
     }
     async void Submit(object sender,EventArgs args){
         if(busy)return;
-        if(!Q.Reading && !File.Exists(PathOf(Q))){OpenFile();return;}
-        busy=true;
+        if(!Q.Inline && !File.Exists(PathOf(Q))){OpenFile();return;}
+        busy=true;foreach(var b in blanks)b.Enabled=false;
         foreach(var b in tabs)b.Enabled=false;
         prev.Enabled=next.Enabled=submit.Enabled=open.Enabled=answer.Enabled=false;
         Display("");
         try{
-            string src=Q.Reading?answer.Text:Saved(Q);
+            string src=Q.Fill?FillText():Q.Reading?answer.Text:Saved(Q);
             string message=await Task.Run(()=>Grade(Q,src));
             if(message.StartsWith("AC"))File.WriteAllText(Mark(Q),src);
             else if(File.Exists(Mark(Q)))File.Delete(Mark(Q));
@@ -547,7 +580,7 @@ class Judge : Form {
             Scores();
         }catch(Exception e){Display(e.Message);}
         finally{
-            busy=false;
+            busy=false;foreach(var b in blanks)b.Enabled=true;
             foreach(var b in tabs)b.Enabled=true;
             prev.Enabled=current>0;next.Enabled=current<tabs.Length-1;
             submit.Enabled=open.Enabled=answer.Enabled=true;
@@ -559,3 +592,4 @@ class Judge : Form {
         Application.Run(new Judge());
     }
 }
+
